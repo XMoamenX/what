@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local SPARK Pages Editor</title>
+    <style>
+  html, body { height: 100%; margin: 0; }
+
+  /* Make the whole page a column: topbar + editor */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  #topbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    font-family: Arial, sans-serif;
+    flex: 0 0 auto; /* topbar keeps its natural height */
+  }
+
+  /* Editor takes all remaining height */
+  #gjs {
+    flex: 1 1 auto;
+    min-height: 0;  /* IMPORTANT for proper flex sizing */
+  }
+
+  /* Help GrapesJS internal containers fill the available height */
+  .gjs-editor-cont, .gjs-cv-canvas {
+    height: 100%;
+  }
+
+  input, button, select { padding: 6px 10px; }
+</style>
+
+  </head>
+  <body>
+    <div id="topbar">
+      <label>Page slug:</label>
+      <input id="slug" value="home" />
+      <button id="btnLoad">Load</button>
+      <button id="btnSave">Save</button>
+      <button id="btnExport">Export</button>
+      <a id="preview" href="/site/home/" target="_blank" rel="noreferrer">Open Export</a>
+    </div>
+
+    <div id="gjs"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
