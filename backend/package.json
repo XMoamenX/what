@@ -15,6 +15,7 @@
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^5.2.1",
+    "grapesjs-plugin-export": "^1.0.12",
     "multer": "^2.0.2"
   },
   "devDependencies": {

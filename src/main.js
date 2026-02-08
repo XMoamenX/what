@@ -2,6 +2,7 @@ import grapesjs from "grapesjs";
 import "grapesjs/dist/css/grapes.min.css";
 import "./style.css";
 import presetWebpage from "grapesjs-preset-webpage";
+import exportPlugin from "grapesjs-plugin-export";
 
 // In dev, Vite will proxy /api, /uploads, /site to backend
 const API = "";
@@ -16,7 +17,15 @@ const editor = grapesjs.init({
   container: "#gjs",
   height: "100%",
   fromElement: false,
-  plugins: [presetWebpage],
+  // Added grapesjs-plugin-export (Export to ZIP)
+  plugins: [presetWebpage, exportPlugin],
+  pluginsOpts: {
+    "grapesjs-plugin-export": {
+      btnLabel: "EXPORT TO ZIP",
+      // You can customize more options here
+      // https://www.npmjs.com/package/grapesjs-plugin-export
+    },
+  },
 
   assetManager: {
     upload: `${API}/api/assets`,
@@ -127,9 +136,24 @@ async function exportPage() {
   window.open(json.url, "_blank", "noreferrer");
 }
 
+// Export the current project as a ZIP file via grapesjs-plugin-export
+function exportZip() {
+  try {
+    editor.runCommand("gjs-export-zip");
+  } catch (e) {
+    console.error(e);
+    alert(e?.message || String(e));
+  }
+}
+
 btnLoad.addEventListener("click", loadPage);
 btnSave.addEventListener("click", savePage);
-btnExport.addEventListener("click", exportPage);
+// Default behavior: ZIP export.
+// Hold SHIFT while clicking to use the backend export endpoint (/api/export/:slug)
+btnExport.addEventListener("click", (ev) => {
+  if (ev?.shiftKey) return exportPage();
+  return exportZip();
+});
 
 // default
 setStorageUrls("home");
